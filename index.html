@@ -61,6 +61,10 @@ nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px soli
 .card .tag{display:inline-block;background:var(--chip);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;margin-bottom:14px}
 .card h3{margin:0 0 10px;font-size:21px;line-height:1.4;letter-spacing:-.02em}
 .card p{color:var(--mut);margin:0}
+.card.verified{border-color:var(--acc)}
+.card.verified .tag{background:var(--acc);color:#fff}
+.card .src{margin-top:14px;font-size:13.5px;font-weight:700}
+.card .src a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .notice{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 30px;margin:26px 0}
 .notice b{font-size:18px}.notice p{color:var(--mut);margin:6px 0 0}
 .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
@@ -152,6 +156,11 @@ var CATS=[
          ["기장미역다시마축제","기장군 일광읍 이동항 일원에서 열립니다. 제13회는 2026년 4월 17일~19일(3일간) 진행됐습니다."]],
   check:["기장군 문화관광(gijang.go.kr) 공식 안내 기준","최종수정일 확인: 기장미역(2023-09-15)·축제(2026-04-07)","실제 사진만 사용","기장군청 출처 링크 함께 표기"]}
 ];
+var VERIFIED={
+ news:[{tag:"교통 · 확인된 소식",title:"양산도시철도 12월 31일 개통 — 북정↔노포 약 25분",body:"12월 31일(목) 첫차 05:15(부산 노포 → 양산 북정 방향)부터 운행합니다. 노포·북정과 사송·내송·양산시청·양산중앙·신기 등 7개 정거장을 지나며, 북정↔노포는 약 25분 걸립니다(버스로는 약 55분). 요금은 10km 이내 1,600원이고 10km를 넘으면 200원이 더해집니다. 개통식은 12월 30일 오후 2시 양산중앙역에서 열립니다.",src:"한국건설교통신문 2026-12-30",href:"https://www.cten.co.kr/article/1192"}],
+ jobs:[{tag:"채용 · 확인된 공고",title:"양산부산대학교병원 2026년도 12월 블라인드 공개채용(계약직)",body:"간호직·보건직·행정직·간호조무직·원무직을 뽑습니다. 원무직 업무지원 7명은 자격 기준이 없고, 간호·물류·약무·진료지원 등 병원 안의 여러 업무를 돕습니다. 접수는 2026년 12월 24일(목)부터 2027년 1월 7일(목) 오전 10시까지입니다. 문의: 인력개발팀 055-360-1343",src:"코잡넷 공고 요약 · 원문은 병원 채용 홈페이지에서 확인",href:"https://kojob.net/jobs/job-0beef382ac4275d7872976d3"}]
+};
+function vesc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 var TOWNS=["물금읍","동면","원동면","상북면","하북면","중앙동","양주동","삼성동","강서동","서창동","소주동","평산동","덕계동"];
 var PAGES=[
  {no:"1면",name:"양산 소식",desc:"이번 주 양산의 가장 큰 소식"},
@@ -172,7 +181,11 @@ function navHTML(){
   return h;
 }
 function cards(cat){
-  return '<div class="cards">'+cat.cards.map(function(k){
+  var v=(VERIFIED[cat.id]||[]).map(function(k){
+    return '<article class="card verified"><span class="tag">'+vesc(k.tag)+'</span><h3>'+vesc(k.title)+'</h3><p>'+vesc(k.body)+'</p>'
+    +'<p class="src">출처: <a href="'+k.href+'" target="_blank" rel="noopener noreferrer">'+vesc(k.src)+'</a> · 확인 2026-12-30</p></article>';
+  }).join("");
+  return '<div class="cards">'+v+cat.cards.map(function(k){
     return '<article class="card"><span class="tag">예시 · 준비중</span><h3>'+k[0]+'</h3><p>'+k[1]+'</p></article>';
   }).join("")+'</div>';
 }
@@ -208,9 +221,13 @@ function catHTML(cat){
   if(cat.id==="news"){
     h+='<div class="chips">'+TOWNS.map(function(d){
       return '<button class="chip'+(state.town===d?" on":"")+'" data-town="'+d+'">'+d+'</button>'}).join("")+'</div>'
-    +'<div class="notice"><b>'+state.town+' 소식 — 준비중</b><p>'+state.town+' 소식을 모으는 중입니다. 아래는 화면 예시이며 실제 기사가 아닙니다.</p></div>';
+    +'<div class="notice"><b>'+state.town+' 소식 — 준비중</b><p>맨 앞 카드는 출처를 확인한 양산 전체 소식입니다. '+state.town+' 소식은 모으는 중이며, 「예시 · 준비중」 카드는 화면 예시이고 실제 기사가 아닙니다.</p></div>';
   }else{
-    h+='<div class="notice"><b>'+cat.name+' — 준비중</b><p>이 화면에 들어갈 내용을 확인하고 모으는 중입니다. 아래 카드는 모두 예시이며, 실제 기사나 공고가 아닙니다.</p></div>';
+    if((VERIFIED[cat.id]||[]).length){
+      h+='<div class="notice"><b>'+cat.name+' — 확인된 공고부터</b><p>맨 앞 카드는 출처를 확인한 실제 공고입니다. 「예시 · 준비중」 카드는 화면 예시이며, 실제 기사나 공고가 아닙니다.</p></div>';
+    }else{
+      h+='<div class="notice"><b>'+cat.name+' — 준비중</b><p>이 화면에 들어갈 내용을 확인하고 모으는 중입니다. 아래 카드는 모두 예시이며, 실제 기사나 공고가 아닙니다.</p></div>';
+    }
   }
   h+=cards(cat);
   h+='<div class="check"><h3 class="serif">이 화면에 담을 기준</h3><ul>'
