@@ -37,3 +37,7 @@ html.big body{font-size:21px}html.big :is(.p1 p:not(.lead),.p2-box>p,.p2 dt,.p2 
 .ft2 .fl,.ft2 .fl p,.ft2 .fl a{color:#565d58;font-size:14px}
 .p2{position:relative}.staged{position:absolute;right:16px;bottom:16px;z-index:3;margin:0;padding:5px 12px;border-radius:99px;background:rgba(17,20,18,.78);color:#fff;font-size:14px;line-height:1.5}@media(max-width:1000px){.staged{top:78px;bottom:auto;right:12px}}
 @media(min-width:1001px){.staged{right:auto;left:16px}}
+/* 개발 상태 표시 */
+.sta{display:inline-block;flex:none;padding:2px 9px;border:1px solid #8b948e;border-radius:99px;font-style:normal;font-size:13px;font-weight:700;line-height:1.5;letter-spacing:-.02em;white-space:nowrap;color:#3c4540;background:#fff}.sta.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.col h2.h3{font-size:clamp(20px,1.72vw,32px)}.more li{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.45;padding:5px 0;letter-spacing:-.03em}.first .sta{align-self:start;margin-bottom:12px}.sv-n{padding-bottom:20px}html.big .sta{font-size:16px}
+@media(min-width:1001px){.col .more{width:100%}.col-in{padding-left:clamp(18px,1.9vw,40px);padding-right:clamp(18px,1.9vw,40px)}}@media(min-width:1001px) and (max-width:1250px){.more li{flex-wrap:wrap;gap:2px 8px}}
