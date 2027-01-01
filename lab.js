@@ -50,12 +50,13 @@
         for (var i = e.resultIndex; i < e.results.length; i++) {
           var t = e.results[i][0].transcript.trim(); if (!t) continue;
           if (!now) { now = line(t); now.classList.add('now'); } else now.lastChild.textContent = t;
-          scr.scrollTop = scr.scrollHeight;
+          scr.scrollTop = scr.scrollHeight; st.textContent = '듣고 있습니다. 말씀해 주세요.';
           if (e.results[i].isFinal) { now.classList.remove('now'); now = null; }
         }
       };
       r.onerror = function (e) {
-        if (e.error === 'no-speech' || e.error === 'aborted') return;
+        if (e.error === 'aborted') return;
+        if (e.error === 'no-speech') { st.textContent = '말소리가 들리지 않습니다. 조금 더 크게, 가까이서 말씀해 주세요.'; return; }
         stop({ 'not-allowed': '마이크를 쓸 수 없습니다. 인터넷 창에서 마이크를 허용해 주세요.', 'audio-capture': '마이크를 찾지 못했습니다.', network: '음성 인식에 연결하지 못했습니다. 글로 쓰기를 이용해 주세요.' }[e.error] || '음성 인식을 쓸 수 없습니다. 글로 쓰기를 이용해 주세요.');
       };
       r.onend = function () { if (now) { now.classList.remove('now'); now = null; } if (on) try { r.start(); } catch (x) { stop('다시 눌러 주세요.'); } };
@@ -74,6 +75,20 @@
     $('.rd').addEventListener('click', function () { var t = tx.value.trim(); if (t) { line(t, true); tx.value = ''; } else { var l = all('.scr .me'); t = l.length ? l[l.length - 1].lastChild.textContent : ''; } if (t) say(t); else tx.focus(); });
     tx.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('.wr').requestSubmit(); } });
     all('.qk button').forEach(function (b) { b.addEventListener('click', function () { line(b.textContent, true); say(b.textContent); }); });
+    /* 대화 글자 크기: 네 단계, 고른 것은 이 기기에만 기억한다 */
+    var Z = [.8, 1, 1.35, 1.75], z = 1, dn = $('.fs-d'), up = $('.fs-u');
+    var size = function (n, tell) { z = Math.max(0, Math.min(Z.length - 1, n)); scr.style.setProperty('--z', Z[z]); dn.disabled = z === 0; up.disabled = z === Z.length - 1; try { localStorage.setItem('yl-talk', z); } catch (e) {} if (tell) st.textContent = '대화 글자 크기 ' + (z + 1) + '단계'; scr.scrollTop = scr.scrollHeight; };
+    try { z = localStorage.getItem('yl-talk') === null ? 1 : +localStorage.getItem('yl-talk') || 0; } catch (e) {} size(z);
+    dn.addEventListener('click', function () { size(z - 1, true); }); up.addEventListener('click', function () { size(z + 1, true); });
+    /* 전체 화면: 기기가 막아도(아이폰) 화면을 가득 채워 쓴다 */
+    var talk = $('.talk'), fb = $('.full-b'), FE = function () { return d.fullscreenElement || d.webkitFullscreenElement; };
+    var full = function (on) { talk.classList.toggle('full', on); d.body.classList.toggle('talking', on); fb.setAttribute('aria-pressed', on); fb.textContent = on ? '전체 화면 닫기' : '전체 화면'; scr.scrollTop = scr.scrollHeight; };
+    fb.addEventListener('click', function () {
+      var on = !talk.classList.contains('full'); full(on);
+      try { if (on && talk.requestFullscreen) talk.requestFullscreen().catch(function () {}); else if (!on && FE()) d.exitFullscreen(); } catch (e) {}
+    });
+    d.addEventListener('fullscreenchange', function () { if (!FE()) full(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && talk.classList.contains('full') && !FE()) full(false); });
     $('.clr').addEventListener('click', function () { now = null; scr.innerHTML = clean; });
     window.addEventListener('pagehide', function () { if (on) { on = false; r.abort(); } });
   }
