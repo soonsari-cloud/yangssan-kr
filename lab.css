@@ -48,3 +48,4 @@ html.big body{font-size:21px}html.big :is(.p1 p:not(.lead),.p2-box>p,.p2 dt,.p2 
 @media(min-width:1001px){.talk.full .ctl{grid-template-columns:auto 1fr;align-items:start}.talk.full .tl button{min-height:72px}}
 .tl button{white-space:nowrap;letter-spacing:-.03em}
 .who-t{margin-top:34px;font-size:25px;letter-spacing:-.03em}.who-t+.who{margin-top:14px}
+a.hq{color:inherit;font:inherit;text-decoration:none}a.hq:hover,a.hq:focus-visible{text-decoration:underline;text-underline-offset:3px}
