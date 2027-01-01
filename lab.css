@@ -34,5 +34,4 @@ html.big body{font-size:21px}html.big :is(.p1 p:not(.lead),.p2-box>p,.p2 dt,.p2 
 @media(max-width:1000px){.pn-services .cols{padding-top:66px}}
 @media(min-width:901px) and (max-aspect-ratio:3/2){.p1 .bg{object-position:66% 50%}}
 @media(min-width:901px) and (max-width:1200px){.ax-r{margin-right:8px}}
-@media(max-width:1000px){.logo em{color:#d9203a}}
 .ft2 .fl,.ft2 .fl p,.ft2 .fl a{color:#565d58;font-size:14px}
