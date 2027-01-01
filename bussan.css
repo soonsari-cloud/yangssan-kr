@@ -1,0 +1,43 @@
+/* BUSSAN AI STUDIO (1-1 대표님 문구) */
+.p1 .lead{margin-top:22px;font-size:clamp(20px,1.75vw,28px);font-weight:700;color:var(--red)}
+.p1 .lead+p{margin-top:12px;text-wrap:balance}
+.by{display:block;margin-bottom:6px;font-weight:800;letter-spacing:.02em;color:var(--ink)}
+.logo{white-space:nowrap}
+.cp[hidden]{display:none}
+@media(max-width:1000px){.p1 .bg{height:calc(100svh - 485px)}}
+@media(min-width:641px) and (max-width:1000px){.p1 .bg{height:calc(100svh - 520px)}}
+@media(max-width:640px){.logo{font-size:17px}}
+@media(max-width:385px){.p1 .lead{margin-top:14px}.p1 .lead+p{margin-top:8px;font-size:16px}.p1 .acts{flex-wrap:nowrap;gap:8px}.p1 .acts .btn{padding-inline:15px;font-size:15px;white-space:nowrap}}
+/* 회사소개 */
+.p2-box>p{margin:22px 0 0}.p2-box>p+p{margin-top:12px}.p2-box dl{margin-top:30px}
+.p2 dt{white-space:nowrap}.p2 dl div{grid-template-columns:112px 1fr}
+@media(max-width:1000px){.p2 .bg{top:66px;height:calc(40svh - 66px)}}
+/* 하단 */
+.ft2{flex-wrap:wrap}
+.ft2 .fl{flex:0 0 100%;grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:4px;font-size:12px;line-height:1.7;color:#767d78}
+.ft2 .fl p{margin:0;font-size:12px;color:#767d78}.ft2 .fl p:first-child{display:flex;flex-wrap:wrap;gap:0 18px}
+.ft2 .fl a{color:#767d78;padding:5px 0}.ft2 .fl span,.ft2 .fl p{padding:5px 0}.ft2 .fl a:hover{color:var(--ink);text-decoration:underline}
+.doc{max-width:820px;padding-top:150px;padding-bottom:40px;font-size:16px;line-height:1.8;color:#3c4540}
+.doc h1{margin:0 0 20px;font-size:clamp(32px,3.6vw,48px);line-height:1.2;color:var(--ink)}
+.doc h2{margin:34px 0 8px;font-size:19px;line-height:1.5;letter-spacing:0;color:var(--ink)}
+.doc p{margin:0 0 8px}.doc ul{margin:0;padding-left:20px;list-style:disc}.doc li{margin:4px 0}.doc a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.doc .dt{margin-top:36px;font-size:14px}
+@media(max-width:1000px){.doc{padding-top:104px}}
+/* 사업 분야 */
+.col h3{font-size:clamp(24px,2.1vw,38px)}
+@media(min-width:1001px) and (max-width:1250px){.col .btn{white-space:nowrap;padding-left:13px;padding-right:13px;font-size:13px}}
+
+/* 01-01 평가 반영(클로비스 03) */
+@media(min-width:1001px){.col.on{flex-grow:1}.col .more .btn{display:inline-flex;justify-content:center;min-width:236px}}
+.grid button .own{position:absolute;top:12px;left:12px;z-index:2;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-style:normal;font-weight:700;letter-spacing:-.01em}
+.grid button .pl{position:absolute;left:50%;top:50%;z-index:2;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.5);box-shadow:0 0 0 2px rgba(255,255,255,.85) inset;pointer-events:none}
+.grid button .pl::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
+.grid button:hover .pl{opacity:0;transition:opacity .3s}
+.lb .lb-go{position:relative;z-index:3;margin-top:14px;display:inline-flex}
+.p5 dl div{position:relative}.p5 dd{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.p5 .biz{flex:none;font-size:14px;font-weight:700;color:var(--red);white-space:nowrap}.p5 .biz::after{content:"";position:absolute;inset:0}.p5 dl div:hover dt,.p5 dl div:hover .biz{text-decoration:underline}
+.p6 .terms{margin:6px 0 22px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:6px 22px;font-size:15px;font-weight:600}
+.p6 .terms li{display:block;counter-increment:none}.p6 .terms li::before{content:"✓ ";display:inline;width:auto;height:auto;border-radius:0;background:none;color:#fff;grid-row:auto;font-weight:800}.p6 .terms .vat{color:#fff;opacity:.8;text-decoration:underline dotted}
+@media(max-width:700px){.p6 .terms{grid-template-columns:1fr}}
+/* 머리글 「by SUBAKS AI」 → 본사 subaks.kr */
+.logo .up{display:inline-block;padding:9px 0;margin:-9px 0}.logo .up:hover span,.logo .up:focus-visible span{color:var(--red)}
+@media(max-width:1200px){.hd .logo .up{display:block;width:fit-content;padding:0 14px 11px 0;margin:0 -14px -11px 0}}

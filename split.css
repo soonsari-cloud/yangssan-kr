@@ -1,0 +1,6 @@
+/* 메뉴별 화면으로 나눈 뒤에만 필요한 것: 면 멈춤 끄기, 지금 메뉴 표시, 아래 회사 정보 여백 */
+html{scroll-snap-type:none!important}
+.hd nav>a[aria-current],.has>a[aria-current]{border-color:var(--red)}
+body>.wrap>.ft2{margin-top:36px;padding-bottom:36px}
+/* 대표메일 */
+.ml{display:inline-block;padding:4px 0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}

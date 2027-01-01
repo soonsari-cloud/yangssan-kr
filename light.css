@@ -1,0 +1,51 @@
+/* 9999 와 같은 구성, 밝은 판. 사진은 글 뒤가 아니라 글 옆에 둔다 */
+:root{--paper:#fff;--line:#d9ddd7}
+body,.pg{background:#fff;color:var(--ink)}
+.hd,.hd.solid,.open .hd,.hd:hover{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.logo span{color:var(--mute);border-color:var(--line)}.hd .red:hover{background:var(--ink);color:#fff}
+.mega{background:#fff;border-color:var(--line)}.mega li a,.hd nav .mega div>a{color:var(--mute)}.mega li a:hover{color:var(--ink)}.burger i{background:var(--ink)}
+.line{border-color:var(--ink);color:var(--ink)}.line:hover{background:var(--ink);color:#fff}
+.pg::after{display:none!important}
+.p1 p,.p2-box>p,.p2 dd,.p5 dd,.more p,.p7 .ct>div p{color:#3c4540}
+.p2 dl div,.p5 dl div,.p5 dl div:last-child{border-color:var(--line)}
+.down i{border-color:var(--ink)}
+.col>img,.col.on>img{filter:none}.col::after{display:none}
+.p4{background:#f5f6f4}
+.p6 .phone{box-shadow:0 0 0 9px #fff}.p6 li::before{background:#fff;color:var(--ink)}.p6 .btn.black{background:#fff;color:var(--ink)}.p6 .btn.black:hover{background:var(--ink);color:#fff}
+.p7 input,.p7 select,.p7 textarea{border-color:#8b948e}.p7 .btn.black:hover{background:var(--ink);color:#fff}
+.ft2{border-color:var(--line);color:var(--mute)}.ft2 b,.ft2 .motto{color:var(--ink)}
+.rail a,.rail.dk a{color:var(--ink);opacity:1;background:#fff;border-radius:99px;padding:0 12px;min-height:30px}.rail span{display:none}.rail a:hover span,.rail a[aria-current] span{display:inline}
+.lb{color:var(--ink)}.lb::backdrop{background:rgba(255,255,255,.97)}
+.nf-body{background:#fff;color:var(--ink)}.nf .logo{color:var(--ink)}.nf p{color:var(--mute)}
+@media(min-width:1001px){
+ .p1 .bg{left:auto;right:0;top:78px;width:49%;height:calc(100% - 78px);object-position:74% 50%}.p1 h1{font-size:clamp(42px,4.5vw,82px)}.p1>.in{align-self:center;padding-bottom:60px}
+ .p2 .bg{top:78px;width:47%;height:calc(100% - 78px);object-position:0 50%}.p2-box{width:min(560px,49%)}
+ .col{border-left:1px solid var(--line)}.col:first-child{border:0}
+ .col>img,.col:nth-child(3)>img,.col:nth-child(3).on>img{left:0;top:78px;width:100%;min-width:0;height:calc(47% - 78px);transform:none;aspect-ratio:auto}
+ .col-in{top:47%;padding-top:26px;padding-bottom:0}
+ .p5 .bg{left:auto;right:0;top:78px;width:36%;height:calc(100% - 78px);object-position:60% 50%}
+ .p5>.in{display:block}.p5 h2,.p5 dl{width:min(700px,64%)}.p5 h2{margin-bottom:34px}.p5 dl div{padding:16px 0}
+}
+@media(max-width:1000px){
+ .hd nav{background:#fff;border-color:var(--line)}.hd nav a{border-color:var(--line)}
+ .p1 .bg{top:66px;height:calc(100svh - 430px)}.p1>.in{align-self:end;padding-bottom:84px}
+ .p2 .bg{height:40svh}.p2-box{margin-top:calc(40svh - 66px)}
+ .col{height:auto}.col>img,.col:nth-child(3)>img{position:static;transform:none!important;width:100%;height:36svh}.col-in{position:static;padding-top:24px;padding-bottom:44px}
+ .p5 .bg{height:34svh}.p5>.in{padding-top:calc(34svh + 40px)}
+}
+/* 15초 광고 면은 9999 와 같은 수박색 */
+.p6{background:var(--red)}
+@media(min-width:1001px){
+ .down{left:24.5%}
+ /* 사업 분야: 네 칸 모두 내용을 보여 주고, 면 번호가 글을 가리지 않게 한다 */
+ .p3{z-index:16}.col.on{flex-grow:1.5}.more,.col.on .more{width:auto;max-height:none;opacity:1;visibility:visible}.more p{font-size:16.5px}
+}
+/* JUST AWAKEN 광고 면 */
+@font-face{font-family:Anton;src:url(/assets/Anton-awaken.woff2) format("woff2");font-display:block}
+.mf{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#16000a;color:#fff}
+.mf img{position:absolute;left:0;top:78px;width:100%;height:calc(100% - 78px);object-fit:cover;object-position:50% 0}
+.mf::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(12,0,5,.82))}
+.mf p{position:absolute;z-index:1;margin:0;left:0;right:0;text-align:center;color:#fff}
+.mf-t{font:400 min(18.2vw,44svh)/.98 Anton,Impact,sans-serif;bottom:74px;white-space:nowrap}
+.mf-k{font-size:clamp(20px,2vw,32px);font-weight:700;bottom:28px}
+@media(max-width:1000px){.mf img{top:66px;height:calc(100% - 66px);object-position:29% 0}.mf-t{font-size:min(31vw,28svh)}.mf-t span{display:block}}
